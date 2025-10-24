@@ -10,11 +10,20 @@
 </head>
 
 <body>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul class=flashes>
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
   <nav style="background-color: #5e72e4" class="lighten-1"  role="navigation" style="height: 100px">
     <div class="nav-wrapper container">
       <a id="logo-container" class="brand-logo center"><h5>Pan Card Tampering</h5></a>
       <div style="margin-left: 800px">
-      	   Made by <a class="orange-text text-lighten-3">Pianalytix</a>
+	   Made by <a class="orange-text text-lighten-3">Pianalytix</a>
       </div>
     </div>
   </nav>
@@ -25,7 +34,7 @@
       <div class="row">
         <form action='/' method="post" class="col s12" enctype="multipart/form-data">
           <div class="row">
-          	<div class="input-field col s3">
+		<div class="input-field col s3">
             </div>
 
             <div class="input-field col s5" style="margin-left: 20px; margin-top: 100px">
@@ -43,14 +52,14 @@
               </div>
             </div>
           </div>
-    
+
           <div class="row center">
             <button type="submit" class="btn-large" style="background-color: #5e72e4">Check</button>
           </div>
         </form>
-       	<div style="text-align: center; padding-top: 50px">
-      		<h5>{{pred}}</h5>
-     	</div>
+	<div style="text-align: center; padding-top: 50px">
+		<h5>{{pred}}</h5>
+	</div>
 
       </div>
       <br><br>
@@ -64,10 +73,9 @@
   <script src="./static/js/materialize.js"></script>
   <script type="text/javascript">
     document.getElementById('file_upload').onchange = function () {
-      	document.getElementById('file_name').value = this.value.slice(12,100);
+	document.getElementById('file_name').value = this.value.slice(12,100);
     };
   </script>
 
   </body>
 </html>
-
